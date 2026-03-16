@@ -1,0 +1,393 @@
+/* ═══════════════════════════════════════════════════════════
+   PLAYER BAR — Минималистичная панель игроков
+   ═══════════════════════════════════════════════════════════ */
+
+.players-bar-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HOST PANEL
+   ═══════════════════════════════════════════════════════════ */
+
+.host-panel {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.host-panel-header {
+  padding: 8px 12px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.host-panel-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.host-panel-content {
+  padding: 10px;
+}
+
+.host-player-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PLAYERS PANEL
+   ═══════════════════════════════════════════════════════════ */
+
+.players-panel {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.players-panel-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.players-panel-title {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.players-count {
+  background: var(--accent-primary);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+}
+
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+  padding: 10px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PLAYER CARD
+   ═══════════════════════════════════════════════════════════ */
+
+.player-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-base);
+}
+
+.player-card:hover {
+  border-color: var(--border-accent);
+  background: var(--bg-primary);
+}
+
+.player-card.is-active {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.player-card.is-self {
+  border-color: var(--accent-primary);
+}
+
+.player-card.is-host {
+  border-color: var(--accent-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   AVATAR
+   ═══════════════════════════════════════════════════════════ */
+
+.player-avatar-container {
+  position: relative;
+}
+
+.player-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #fff;
+  overflow: hidden;
+  border: 2px solid var(--border-light);
+}
+
+.player-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+}
+
+.avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-primary);
+}
+
+.host-badge {
+  position: absolute;
+  bottom: 2px;
+  right: 2px;
+  background: var(--accent-primary);
+  color: #fff;
+  font-size: 0.5rem;
+  padding: 2px 4px;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+  border: 2px solid var(--bg-primary);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REACTION
+   ═══════════════════════════════════════════════════════════ */
+
+.reaction-floating {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.6rem;
+  z-index: 100;
+  pointer-events: none;
+  animation: floatUp 1.8s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  15% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -100%) scale(0.9); }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   REACTION PICKER
+   ═══════════════════════════════════════════════════════════ */
+
+.reaction-picker-wrapper {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+}
+
+.reaction-picker-toggle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 2px solid var(--bg-primary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+}
+
+.reaction-picker-toggle:hover {
+  transform: scale(1.1);
+}
+
+.reaction-picker-dropdown {
+  position: absolute;
+  bottom: 32px;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  z-index: 100;
+  box-shadow: var(--shadow-lg);
+}
+
+.reaction-picker-option {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+}
+
+.reaction-picker-option:hover {
+  background: var(--bg-secondary);
+  border-color: var(--border-accent);
+  transform: scale(1.1);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PLAYER INFO
+   ═══════════════════════════════════════════════════════════ */
+
+.player-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.player-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.you-badge {
+  font-size: 0.55rem;
+  color: var(--accent-primary);
+  margin-left: 4px;
+  font-weight: 600;
+}
+
+.player-score {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.player-score strong {
+  color: var(--accent-primary);
+  margin-left: 4px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   READY
+   ═══════════════════════════════════════════════════════════ */
+
+.player-ready-status {
+  display: flex;
+  gap: 4px;
+}
+
+.ready-button,
+.ready-indicator {
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+.ready-button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.ready-button.ready,
+.ready-indicator.ready {
+  background: #10b981;
+  color: #fff;
+}
+
+.ready-button.waiting,
+.ready-indicator.waiting {
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+}
+
+.ready-button:hover {
+  opacity: 0.8;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   EMPTY
+   ═══════════════════════════════════════════════════════════ */
+
+.no-players-message {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 24px;
+  font-size: 0.85rem;
+  grid-column: 1 / -1;
+}
+
+.no-players {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 24px;
+  font-size: 0.9rem;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 900px) {
+  .players-bar-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .players-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .players-bar-layout {
+    padding: 10px 12px;
+  }
+
+  .players-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 6px;
+  }
+
+  .player-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .reaction-picker-option {
+    width: 28px;
+    height: 28px;
+  }
+}

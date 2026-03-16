@@ -1,0 +1,240 @@
+/* ═══════════════════════════════════════════════════════════
+   REACTIONS — Минималистичные анимации
+   ═══════════════════════════════════════════════════════════ */
+
+/* Лента реакций */
+.reaction-feed {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 24px;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.reaction-feed-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-full);
+  font-size: 1.2rem;
+  animation: feedPop 0.4s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+@keyframes feedPop {
+  0% {
+    transform: translateY(-20px) scale(0.8);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ПЛАВАЮЩАЯ РЕАКЦИЯ
+   ═══════════════════════════════════════════════════════════ */
+
+.reaction-floating {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 1.8rem;
+  z-index: 100;
+  pointer-events: none;
+  animation: reactionFloatUp 1.8s ease-out forwards;
+}
+
+@keyframes reactionFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -120%) scale(0.9);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   РЕАКЦИИ В ЧАТЕ
+   ═══════════════════════════════════════════════════════════ */
+
+.message-reaction-buttons {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.reaction-btn {
+  border: none;
+  background: var(--bg-tertiary);
+  cursor: pointer;
+  font-size: 0.8rem;
+  opacity: 0.8;
+  padding: 3px 6px;
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-base);
+}
+
+.reaction-btn:hover {
+  opacity: 1;
+  transform: scale(1.15);
+  background: var(--bg-secondary);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   РЕАКЦИИ НА СООБЩЕНИЯ
+   ═══════════════════════════════════════════════════════════ */
+
+.message-reactions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.message-reaction-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  font-size: 0.75rem;
+  animation: reactionPop 0.3s ease;
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.message-reaction-pill:hover {
+  transform: scale(1.1);
+  border-color: var(--border-accent);
+  background: var(--bg-secondary);
+}
+
+@keyframes reactionPop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.message-reaction-count {
+  margin-left: 4px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PICKER РЕАКЦИЙ
+   ═══════════════════════════════════════════════════════════ */
+
+.reaction-picker-dropdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 100;
+  animation: dropdownAppear 0.25s ease;
+}
+
+@keyframes dropdownAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.reaction-picker-option {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reaction-picker-option:hover {
+  background: var(--bg-secondary);
+  border-color: var(--border-accent);
+  transform: scale(1.1);
+}
+
+.reaction-picker-option.clear {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+.reaction-picker-option.clear:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ЭФФЕКТЫ
+   ═══════════════════════════════════════════════════════════ */
+
+.emoji-rain {
+  position: fixed;
+  pointer-events: none;
+  z-index: 999;
+  animation: emojiRain 1.5s ease-out forwards;
+  font-size: 1.8rem;
+}
+
+@keyframes emojiRain {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100vh) rotate(360deg);
+  }
+}
+
+.reaction-pulse {
+  animation: reactionPulse 0.5s ease;
+}
+
+@keyframes reactionPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}

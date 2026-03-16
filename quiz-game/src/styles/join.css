@@ -1,0 +1,234 @@
+/* ═══════════════════════════════════════════════════════════
+   JOIN — Экран входа в минималистичном стиле
+   ═══════════════════════════════════════════════════════════ */
+
+.join-screen {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 24px;
+  background: var(--bg-primary);
+}
+
+.join-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 32px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  animation: fadeInUp 0.4s ease;
+}
+
+/* Заголовок */
+.join-card h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.join-card .subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+/* Блок профиля */
+.join-card .profile-block {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+
+/* Аватар */
+.join-card .avatar-preview {
+  width: 72px;
+  height: 72px;
+  min-width: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-tertiary);
+}
+
+.join-card .avatar-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.join-card .avatar-placeholder {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Поля профиля */
+.join-card .profile-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Кнопка загрузки аватара */
+.join-card .avatar-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.join-card .avatar-upload-btn:hover {
+  background: var(--bg-secondary);
+  border-color: var(--border-accent);
+}
+
+.join-card .avatar-upload-btn input {
+  display: none;
+}
+
+/* Поля ввода */
+.join-card input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: all var(--transition-base);
+}
+
+.join-card input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.join-card input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Поле кода комнаты */
+.join-card .room-code-wrap {
+  margin-bottom: 24px;
+}
+
+.join-card .room-code-wrap input {
+  width: 100%;
+  text-align: center;
+  letter-spacing: 0.2em;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 14px;
+}
+
+/* Ошибки */
+.join-card .field-error {
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* Основная кнопка */
+.join-card .btn-primary {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--accent-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: var(--shadow-md);
+}
+
+.join-card .btn-primary:hover:not(:disabled) {
+  background: var(--accent-secondary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.join-card .btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Кнопка назад */
+.join-card .btn-back {
+  margin-top: 12px;
+  width: 100%;
+  padding: 12px 24px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: inherit;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.join-card .btn-back:hover {
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border-color: var(--border-accent);
+}
+
+/* Адаптивность */
+@media (max-width: 520px) {
+  .join-screen {
+    padding: 24px 20px;
+  }
+
+  .join-card {
+    padding: 32px 24px;
+  }
+
+  .join-card h2 {
+    font-size: 1.4rem;
+  }
+
+  .join-card .profile-block {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .join-card .avatar-preview {
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+  }
+}

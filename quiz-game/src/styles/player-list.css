@@ -1,0 +1,134 @@
+/* ═══════════════════════════════════════════════════════════
+   PLAYER LIST — Минималистичный современный дизайн
+   ═══════════════════════════════════════════════════════════ */
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+/* Элемент списка игроков */
+.player-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f5f5f5;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.player-list-item:hover {
+  background: #fafafa;
+  border-color: #d4d4d4;
+  transform: translateX(4px);
+}
+
+.player-list-item.is-host {
+  background: #f0f0f0;
+  border-color: #a0a0a0;
+}
+
+.player-list-item.is-self {
+  background: #ffffff;
+  border-color: #c0c0c0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Аватар */
+.player-list-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #ffffff;
+  background: #6b7280;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.player-list-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Информация об игроке */
+.player-list-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.player-list-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #1a1a1a;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-list-badge {
+  font-size: 0.65rem;
+  color: #6b7280;
+  margin-left: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: #e5e5e5;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.player-list-status {
+  font-size: 0.75rem;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.player-list-status.ready {
+  color: #10b981;
+  font-weight: 600;
+}
+
+.player-list-status.waiting {
+  color: #9ca3af;
+}
+
+/* Пустой список */
+.players-list-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: #9ca3af;
+  font-style: italic;
+  font-size: 0.9rem;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+  .players-list {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .player-list-item {
+    padding: 10px 14px;
+  }
+
+  .player-list-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .player-list-name {
+    font-size: 0.9rem;
+  }
+}
